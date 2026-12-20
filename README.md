@@ -1,7 +1,5 @@
 # 🛡️ GeneShield — proteção de dados genômicos e anti-golpe
 
-[![tests](https://github.com/CaioScientistTI/GeneShield/actions/workflows/tests.yml/badge.svg)](https://github.com/CaioScientistTI/GeneShield/actions/workflows/tests.yml)
-
 Protótipo educacional em Python (só biblioteca padrão), sem rede, com
 dois braços que compartilham a mesma ideia — **regras transparentes e
 explicáveis para sinalizar risco antes do dano**:
@@ -140,8 +138,7 @@ sinalizado como CPF inválido.
 python3 -m unittest discover -s tests -v
 ```
 
-41 testes (16 do braço Lab + 25 do anti-golpe), rodando também no CI
-(GitHub Actions, Python 3.12, em push/PR para `main`). Os do Lab
+41 testes (16 do braço Lab + 25 do anti-golpe). Os do Lab
 cobrem detecção (incl. cabeçalho científico limpo), pseudonimização
 estável, ausência de vazamento no FASTA protegido/auditoria/relatório,
 verificação íntegra e detecção de adulteração. Os do anti-golpe

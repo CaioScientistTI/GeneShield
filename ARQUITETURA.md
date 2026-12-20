@@ -1,6 +1,24 @@
 # Arquitetura — GeneShield
 
-## Fluxo
+Dois braços independentes, mesmo princípio (regras transparentes,
+só biblioteca padrão, sem rede): o **Lab** (`geneshield.py`, proteção
+de FASTA, detalhado abaixo) e o **anti-golpe** (`scam_shield.py`).
+
+## Braço anti-golpe (resumo)
+
+`scam_shield.py` analisa texto de mensagem, URL, chave Pix e payload
+de QR Pix (EMV/BR Code). Cada regra que dispara vira um sinal com
+peso e explicação em português simples; o score (soma dos pesos,
+teto 100) mapeia para o semáforo verde (< 25), amarelo (25–59) ou
+vermelho (≥ 60), sempre com recomendação prática. Verde nunca afirma
+segurança. Decisões: sem rede e sem consulta externa (chave Pix é só
+classificada por formato, com dígitos verificadores de CPF/CNPJ
+calculados localmente e saída mascarada); lista de marcas imitadas
+curta e explícita no código; QR ilegível vira sinal de cautela em vez
+de exceção; pesos são heurística auditável, não probabilidade —
+falsos positivos/negativos são esperados e documentados no README.
+
+## Fluxo (braço Lab)
 
 ```
                 ┌──────────────────────────────────────────────┐

@@ -1,0 +1,75 @@
+{
+  "_aviso": "Exemplos 100% sintéticos e fictícios, criados para estudo e testes. Nenhum dado pessoal real: nomes são genéricos, telefone usa 90000-0000, e-mail usa exemplo.com.br, CPF/CNPJ são os exemplos clássicos de documentação e a chave aleatória é o UUID de exemplo da RFC 4122.",
+  "exemplos": [
+    {
+      "entrada": "Oi mãe, troquei de número, esse é meu número novo. Preciso urgente: faz um Pix de R$ 900 agora mesmo e não conta pra ninguém, é sigilo.",
+      "id": "golpe_whatsapp_pix",
+      "nivel_esperado": "vermelho",
+      "nota": "Golpe clássico do falso familiar: número novo + urgência + Pix + sigilo.",
+      "tipo": "texto"
+    },
+    {
+      "entrada": "Sou do setor de segurança do banco. Sua conta será bloqueada hoje. Passe o código de verificação que chegou por SMS para cancelar a compra.",
+      "id": "golpe_falso_banco_codigo",
+      "nivel_esperado": "vermelho",
+      "nota": "Impersonação de banco + ameaça de bloqueio + pedido de código.",
+      "tipo": "texto"
+    },
+    {
+      "entrada": "https://nubank-seguro-atualizacao.xyz/login",
+      "id": "link_falso_banco",
+      "nivel_esperado": "vermelho",
+      "nota": "Domínio imita a marca, não é o oficial e usa terminação incomum (.xyz). Domínio fictício de exemplo; não acesse.",
+      "tipo": "url"
+    },
+    {
+      "entrada": "https://bit.ly/exemplo-ficticio",
+      "id": "link_encurtado",
+      "nivel_esperado": "amarelo",
+      "nota": "Encurtador esconde o destino: cautela, sem ser prova de golpe.",
+      "tipo": "url"
+    },
+    {
+      "entrada": "pessoa@exemplo.com.br",
+      "id": "chave_pix_email_ficticia",
+      "nivel_esperado": "verde",
+      "nota": "Formato de e-mail válido. Verde aqui só diz que o formato não disparou regra; o nome do recebedor no app é a conferência real.",
+      "tipo": "pix"
+    },
+    {
+      "entrada": "000.000.000-00",
+      "id": "chave_pix_cpf_invalida",
+      "nivel_esperado": "amarelo",
+      "nota": "CPF fictício com dígitos verificadores inválidos de propósito.",
+      "tipo": "pix"
+    },
+    {
+      "entrada": "00020101021126580014br.gov.bcb.pix0136123e4567-e89b-42d3-a456-426614174000520400005303986540510.005802BR5912LOJA EXEMPLO6009SAO PAULO62110507PEDIDO16304AB48",
+      "id": "qr_pix_exemplo",
+      "nivel_esperado": "verde",
+      "nota": "Payload EMV sintético com CRC válido, recebedor LOJA EXEMPLO, R$ 10.00. O valor presente gera sinal de cautela leve (conferir o valor), sem sair do verde.",
+      "tipo": "qr"
+    },
+    {
+      "entrada": "00020101021126580014br.gov.bcb.pix0136123e4567-e89b-42d3-a456-426614174000520400005303986540510.005802BR5903PIX6009SAO PAULO62110507PEDIDO163041ADC",
+      "id": "qr_pix_nome_generico",
+      "nivel_esperado": "amarelo",
+      "nota": "Mesmo payload, mas o recebedor aparece só como PIX: nome genérico dificulta a conferência.",
+      "tipo": "qr"
+    },
+    {
+      "entrada": "Oi mãe, cheguei bem em casa. Amanhã te ligo depois do almoço para combinarmos o domingo.",
+      "id": "mensagem_legitima",
+      "nivel_esperado": "verde",
+      "nota": "Mensagem comum, sem pedido de dinheiro, urgência ou sigilo.",
+      "tipo": "texto"
+    },
+    {
+      "entrada": "https://www.exemplo.com.br/pagina",
+      "id": "url_legitima",
+      "nivel_esperado": "verde",
+      "nota": "Domínio comum com https, sem sinais das regras.",
+      "tipo": "url"
+    }
+  ]
+}

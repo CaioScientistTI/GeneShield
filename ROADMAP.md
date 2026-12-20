@@ -9,7 +9,9 @@ em bioinformática + cibersegurança, com testes acompanhando.
 - [x] SHA-256 por sequência + cadeia de hashes + `verify`
 - [x] Log de auditoria JSONL sem conteúdo sensível
 - [x] Dashboard HTML com contagens e status de integridade
-- [x] Testes automatizados (16) e dados 100% sintéticos
+- [x] Braço anti-golpe (`scam_shield.py`): texto/URL/chave Pix/QR Pix
+      com semáforo de risco, sinais explicados, saída JSON e exit codes
+- [x] Testes automatizados (41) e dados 100% sintéticos, com CI
 
 ## v0.2 — Detecção mais inteligente
 - [ ] Validar dígitos verificadores do CPF (menos falso positivo)
@@ -37,6 +39,8 @@ em bioinformática + cibersegurança, com testes acompanhando.
 - [ ] Métricas de risco por lote ao longo do tempo
 
 ## Fora de escopo (de propósito)
+- Antivírus ou garantia de detecção de golpe (o anti-golpe é
+  educacional, por regras, e verde não significa “seguro”)
 - Diagnóstico, decisão clínica ou qualquer uso médico
 - Substituir programa de compliance LGPD, DPO ou auditoria de segurança
 - Anonimização irreversível de sequências genômicas (problema de
